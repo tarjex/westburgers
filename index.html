@@ -31,15 +31,28 @@
   }
 
   /* Portada + logo */
-  .portada{
-    height:170px;
-    background:#2a2522 center/cover no-repeat;
-    position:relative;
-  }
-  .portada::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,0) 40%,rgba(255,255,255,0) 70%,rgba(255,255,255,.35));
-  }
+ .portada{
+  height:230px;
+  min-height:230px;
+  background-color:#211d19;
+  background-position:center 45%;
+  background-size:cover;
+  background-repeat:no-repeat;
+  position:relative;
+  overflow:hidden;
+}
+
+.portada::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,.03) 0%,
+    rgba(0,0,0,0) 65%,
+    rgba(255,255,255,.20) 100%
+  );
+}
  
 
   @media(max-width:360px){
@@ -49,7 +62,31 @@
   /* Contenido */
   .contenido{padding:18px 22px 26px;text-align:center;flex:1;display:flex;flex-direction:column}
   h1{font-size:23px;font-weight:800;letter-spacing:-.3px;margin-top:6px}
-  .mensaje{margin-top:10px;font-size:15px;line-height:1.5;color:var(--texto-suave);font-weight:500}
+  .mensaje{
+  margin-top:12px;
+  font-size:15px;
+  line-height:1.7;
+  color:var(--texto-suave);
+  font-weight:500;
+}
+
+.mensaje strong{
+  display:block;
+  color:#e98528;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.7px;
+  line-height:1.25;
+  margin-bottom:5px;
+  text-transform:uppercase;
+}
+
+.mensaje span{
+  display:block;
+  font-size:15px;
+  color:#5d6587;
+  font-weight:600;
+}
   .divisor{
     display:flex;align-items:center;gap:10px;margin:14px auto 18px;width:70%;
     color:var(--azul);
@@ -145,6 +182,12 @@
 
   a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  /* Centrar el último botón cuando queda solo */
+.grilla .tile:last-child:nth-child(odd){
+  grid-column:1 / -1;
+  justify-self:center;
+  width:124px;
+}
 </style>
 </head>
 <body>
@@ -176,7 +219,7 @@
 const CONFIG = {
 
   nombre:  "",
-  mensaje: "AMOR A PRIMERA MORDIDA<br>¡Gracias por ser parte!",
+  mensaje: "<strong>AMOR A PRIMERA MORDIDA</strong><span>¡Gracias por ser parte!</span>",
 
   // Imágenes
   imagenPortada: "https://i.postimg.cc/9MGdsYPg/image-Photoroom.png",
